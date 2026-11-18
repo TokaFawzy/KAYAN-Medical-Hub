@@ -1,0 +1,155 @@
+<section class="page-hero d-flex align-items-center" dir="rtl">
+  <div class="wrap hero-inner">
+    <span class="eyebrow d-inline-flex align-items-center">OUR FACILITIES</span>
+    <h1>المركز والتجهيزات</h1>
+    <p>بيئة طبية متكاملة.. لرعاية صحية تهتم بك</p>
+  </div>
+</section>
+<section class="center-page" dir="rtl">
+  <section class="center-intro" id="facilities">
+    <div class="wrap">
+      <div class="section-heading d-flex flex-column align-items-center justify-content-center">
+        <span class="eyebrow">MEET OUR TEAM</span>
+        <h2>أكثر من مجرد <span>مكان للرعاية</span></h2>
+        <p>
+          نؤمن أن تجربة الرعاية تبدأ من البيئة المحيطة بالمريض، لذلك نهتم بتفاصيل المكان وتنظيم
+          المساحات بما يدعم رحلة علاجية أكثر راحة ووضوحًا.
+        </p>
+      </div>
+      <div class="intro-divider"></div>
+      <div class="intro-bottom">
+        <div class="intro-number">
+          <span>01</span>
+          <span>OUR PHILOSOPHY</span>
+        </div>
+        <div class="intro-statement">
+          <h3>الرعاية تبدأ من التفاصيل الصغيرة.</h3>
+          <p>من الاستقبال إلى المساحات العلاجية، كل تفصيلة لها دور في بناء تجربة أفضل.</p>
+        </div>
+        <div class="intro-symbol">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="facilities-section">
+    <div class="wrap">
+      <div class="facilities-heading">
+        <div>
+          <span class="section-tag">OUR FACILITIES</span>
+          <h2>مساحات صُممت <span>بعناية</span></h2>
+        </div>
+        <p>تعرف على المساحات والتجهيزات التي تشكل بيئة الرعاية داخل مركز كيان.</p>
+      </div>
+      <div class="facilities-grid">
+        @for (facility of facilities; track facility.id) {
+          <article class="facility-card">
+            <div class="card-top">
+              <span class="card-number">0{{ facility.id }}</span>
+              <span class="card-icon"><i [class]="facility.icon"></i></span>
+            </div>
+            <div class="card-decoration">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="card-content">
+              <span class="card-subtitle">{{ facility.subtitle }}</span>
+              <h3>{{ facility.title }}</h3>
+              <p>{{ facility.description }}</p>
+              <button type="button" class="card-link" (click)="openFacility(facility)">
+                اكتشف التفاصيل
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+  <section class="experience-section">
+    <div class="wrap experience-layout">
+      <div class="experience-visual">
+        <div class="experience-circle circle-one"></div>
+        <div class="experience-circle circle-two"></div>
+        <div class="experience-symbol">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>KAYAN</span>
+        </div>
+        <span class="experience-vertical">YOUR WELLBEING MATTERS</span>
+      </div>
+      <div class="experience-content">
+        <span class="section-tag">THE KAYAN EXPERIENCE</span>
+        <h2>لأن راحتك <span>جزء من الرعاية.</span></h2>
+        <p>
+          نضع تجربة المريض في مقدمة اهتمامنا، ونسعى إلى توفير بيئة تجمع بين التنظيم والخصوصية
+          والاهتمام بالتفاصيل خلال مختلف مراحل الزيارة.
+        </p>
+        <div class="experience-points">
+          <div class="experience-point">
+            <span class="point-icon"><i class="fa-solid fa-shield-heart"></i></span>
+            <div>
+              <h4>الاهتمام بالخصوصية</h4>
+              <p>مراعاة خصوصية المريض في مختلف المساحات.</p>
+            </div>
+          </div>
+          <div class="experience-point">
+            <span class="point-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+            <div>
+              <h4>تجربة إنسانية</h4>
+              <p>الاهتمام براحة المريض واحتياجاته.</p>
+            </div>
+          </div>
+          <div class="experience-point">
+            <span class="point-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+            <div>
+              <h4>تنظيم الرعاية</h4>
+              <p>تنظيم المساحات بما يدعم سير الخدمات الطبية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="center-cta">
+    <div class="wrap cta-content">
+      <div>
+        <span class="section-tag">WELCOME TO KAYAN</span>
+        <h2>نعتني بالتفاصيل، <span>لأنك تستحق الأفضل.</span></h2>
+        <p>يسعدنا تواصلك معنا لمعرفة المزيد عن المركز وخدماته.</p>
+      </div>
+      <a routerLink="/contact" class="cta-btn"
+        >تواصل مع كيان <i class="fa-solid fa-arrow-left"></i
+      ></a>
+    </div>
+  </section>
+</section>
+@if (selectedFacility) {
+  <div class="facility-modal" (click)="closeFacility()">
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="selectedFacility.title"
+      (click)="$event.stopPropagation()"
+    >
+      <button type="button" class="modal-close" aria-label="إغلاق" (click)="closeFacility()">
+        ×
+      </button>
+      <span class="section-tag">{{ selectedFacility.subtitle }}</span>
+      <div class="modal-icon"><i [class]="selectedFacility.icon"></i></div>
+      <h3>{{ selectedFacility.title }}</h3>
+      <p>{{ selectedFacility.description }}</p>
+      <div class="modal-divider"></div>
+      <ul>
+        @for (detail of selectedFacility.details; track detail) {
+          <li><i class="fa-solid fa-check"></i>{{ detail }}</li>
+        }
+      </ul>
+      <a routerLink="/contact" class="primary-btn"
+        >تواصل معنا <i class="fa-solid fa-arrow-left"></i
+      ></a>
+    </div>
+  </div>
+}

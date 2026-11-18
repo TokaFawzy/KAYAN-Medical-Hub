@@ -1,0 +1,103 @@
+<section class="contact-hero" dir="rtl">
+  <div class="hero-rings"></div>
+  <div class="container hero-content">
+    <div class="breadcrumb">
+      <a routerLink="/">الرئيسية</a>
+      <span>/</span>
+      <span>تواصل معنا</span>
+    </div>
+    <h1>تواصل معنا</h1>
+    <p>نحن هنا للإجابة عن استفساراتك ومساعدتك في اختيار الخدمة المناسبة.</p>
+  </div>
+</section>
+
+<section class="contact-section" dir="rtl">
+  <div class="container contact-layout">
+    <form class="contact-form" (ngSubmit)="submitInquiry()" #contactForm="ngForm">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="fullName">الاسم بالكامل</label>
+          <input id="fullName" name="fullName" type="text" placeholder="اكتب اسمك" [(ngModel)]="form.fullName" required>
+        </div>
+        <div class="form-field">
+          <label for="phone">رقم الهاتف</label>
+          <input id="phone" name="phone" type="tel" placeholder="01XXXXXXXXX" [(ngModel)]="form.phone" required>
+        </div>
+        <div class="form-field">
+          <label for="branch">اختر الفرع</label>
+          <select id="branch" name="branch" [(ngModel)]="form.branch" required>
+            <option value="" disabled>اختر الفرع</option>
+            <option *ngFor="let branch of branches" [value]="branch">{{ branch }}</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="service">نوع الخدمة</label>
+          <select id="service" name="service" [(ngModel)]="form.service" required>
+            <option value="" disabled>اختر التخصص</option>
+            <option *ngFor="let service of services" [value]="service">{{ service }}</option>
+          </select>
+        </div>
+        <div class="form-field full-width">
+          <label for="message">رسالتك أو استفسارك</label>
+          <textarea id="message" name="message" rows="4" placeholder="اكتب رسالتك هنا..." [(ngModel)]="form.message" required></textarea>
+        </div>
+      </div>
+      <button class="submit-btn" type="submit" [disabled]="!contactForm.valid">
+        إرسال الاستفسار <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </form>
+
+    <aside class="contact-card">
+      <span class="section-tag">CONTACT KAYAN</span>
+      <h2>نحن هنا لرعايتك</h2>
+      <p class="contact-description">يسعد فريق كيان استقبال استفساراتك ومساعدتك في معرفة تفاصيل الخدمات والفروع.</p>
+
+      <div class="contact-details">
+        <a class="contact-row" href="https://wa.me/201222258010" target="_blank" rel="noopener">
+          <span class="detail-icon whatsapp"><i class="fa-brands fa-whatsapp"></i></span>
+          <span class="contact-info">
+            <small>الهاتف:</small>
+            <strong dir="ltr">01222258010</strong>
+          </span>
+          <i class="fa-solid fa-phone detail-end"></i>
+        </a>
+        <a class="contact-row" href="https://wa.me/201222278010" target="_blank" rel="noopener">
+          <span class="detail-icon whatsapp"><i class="fa-brands fa-whatsapp"></i></span>
+          <span class="contact-info">
+            <small>الهاتف:</small>
+            <strong dir="ltr">01222278010</strong>
+          </span>
+          <i class="fa-solid fa-phone detail-end"></i>
+        </a>
+        <div class="contact-row">
+          <span class="detail-icon"><i class="fa-regular fa-envelope"></i></span>
+          <span class="contact-info">
+            <small>البريد الإلكتروني</small>
+            <strong>أضف البريد الإلكتروني الرسمي</strong>
+          </span>
+        </div>
+        <div class="contact-row">
+          <span class="detail-icon"><i class="fa-solid fa-location-dot"></i></span>
+          <span class="contact-info">
+            <small>الفروع</small>
+            <strong>{{branches}}</strong>
+          </span>
+        </div>
+        <div class="contact-row">
+          <span class="detail-icon"><i class="fa-regular fa-clock"></i></span>
+          <span class="contact-info">
+            <small>مواعيد العمل</small>
+            <strong></strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="social-area">
+        <h3>تابعونا وتواصلوا معنا عبر مواقع التواصل</h3>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

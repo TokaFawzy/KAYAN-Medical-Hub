@@ -1,0 +1,81 @@
+
+<section class="page-hero" dir="rtl">
+  <div class="container hero-inner">
+    <span class="eyebrow">OUR SPECIALTIES</span>
+    <h1>التخصصات</h1>
+    <p>رعاية طبية متخصصة.. في مكان واحد</p>
+  </div>
+</section>
+
+<section class="specialties-section" dir="rtl">
+  <div class="container">
+    <div class="section-heading">
+      <span>OUR SPECIALTIES</span>
+      <h2>خدمات طبية متخصصة في مكان واحد</h2>
+      <p>مجموعة متكاملة من التخصصات الطبية والتأهيلية لتلبية احتياجاتك الصحية.</p>
+    </div>
+
+    <div class="specialties-grid">
+      <article class="specialty-card" *ngFor="let service of services; let i = index">
+        <div class="specialty-image">
+          <img
+            [src]="['physiotherapy.png', 'neurology.png', 'orthopedics.png', 'nutrition.png'][i]"
+            [alt]="service.title">
+        </div>
+
+        <div class="specialty-content">
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <button
+            type="button"
+            class="service-details-btn"
+            (click)="openService(service)">
+            تفاصيل الخدمة ←
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+@if (selectedService) {
+  <div class="service-modal-overlay" (click)="closeService()">
+    <div
+      class="service-modal"
+      dir="rtl"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="selectedService.title"
+      (click)="$event.stopPropagation()">
+
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="إغلاق"
+        (click)="closeService()">
+        ×
+      </button>
+
+      <span class="modal-eyebrow">KAYAN MEDICAL HUB</span>
+
+      <h2>{{ selectedService.title }}</h2>
+
+      <p class="modal-description">
+        {{ selectedService.details }}
+      </p>
+
+      <div class="modal-details">
+        <h3>ماذا تشمل الخدمة؟</h3>
+        <ul>
+          @for (benefit of selectedService.benefits; track benefit) {
+            <li>{{ benefit }}</li>
+          }
+        </ul>
+      </div>
+
+      <a routerLink="/contact" class="modal-contact-btn" (click)="closeService()">
+        تواصل معنا
+      </a>
+    </div>
+  </div>
+}

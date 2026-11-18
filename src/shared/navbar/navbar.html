@@ -1,0 +1,75 @@
+
+<header class="kayan-header" dir="rtl">
+
+  <div class="top-bar">
+    <div class="container-fluid">
+      <div class="top-right">
+        <span>✦ رعاية طبية متخصصة — اهتمام يبدأ من هنا</span>
+      </div>
+
+      <div class="top-left">
+        <span>طنطا، كفر الزيات، المهندسين</span>
+        <span class="separator">|</span>
+        <a routerLink="/contact">تواصل معنا</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-navbar">
+    <div class="container-fluid navbar-container">
+
+      <a routerLink="/home" class="brand">
+        <img src="logo.png" alt="KAYAN Logo">
+        <div class="brand-text">
+          <h2>KAYAN</h2>
+          <span>INTEGRATED MEDICAL HUB</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle"
+        type="button"
+        (click)="toggleMenu()"
+        aria-label="فتح القائمة">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" [class.show]="menuOpen">
+
+        <a routerLink="/home" routerLinkActive="active"
+          [routerLinkActiveOptions]="{exact: true}"
+          (click)="menuOpen = false">الرئيسية</a>
+
+        <a routerLink="/about" routerLinkActive="active"
+          (click)="menuOpen = false">من نحن</a>
+
+        <a routerLink="/services" routerLinkActive="active"
+          (click)="menuOpen = false">التخصصات</a>
+
+        <a routerLink="/doctors" routerLinkActive="active"
+          (click)="menuOpen = false">الأطباء</a>
+
+        <a routerLink="/center" routerLinkActive="active"
+          (click)="menuOpen = false">المركز والتجهيزات</a>
+
+        <a routerLink="/branches" routerLinkActive="active"
+          (click)="menuOpen = false">الفروع</a>
+
+        <a routerLink="/contact" routerLinkActive="active"
+          (click)="menuOpen = false">تواصل معنا</a>
+      </div>
+
+      <div class="nav-social">
+        <a href="https://www.facebook.com/share/1beSSLYJqk/?mibextid=wwXIfr"
+          target="_blank" aria-label="Facebook">f</a>
+      </div>
+
+      <a routerLink="/contact" class="booking-btn">
+        احجز موعدك الآن
+      </a>
+
+    </div>
+  </nav>
+
+</header>

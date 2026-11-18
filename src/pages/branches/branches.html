@@ -1,0 +1,40 @@
+
+<section class="page-hero" dir="rtl">
+  <div class="wrap">
+    <span class="eyebrow">OUR LOCATIONS</span>
+    <h1>فروعنا</h1>
+    <p>نحن أقرب إليك، اختر الفرع المناسب وتواصل معنا للاستفسار.</p>
+  </div>
+</section>
+
+<section class="branches-section" dir="rtl">
+  <div class="wrap">
+    <div class="branches-heading">
+      <span class="eyebrow">OUR LOCATIONS</span>
+      <h2>فروع كيان والتخصصات المتاحة</h2>
+      <p>تفاصيل الفروع موزعة حسب التخصصات والعناوين المتاحة.</p>
+    </div>
+
+    <div class="specialty-groups">
+      <section class="specialty-group" *ngFor="let group of branchGroups">
+        <h3 class="group-title">{{ group.title }}</h3>
+
+        <div class="branch-grid">
+          <article class="branch-card" *ngFor="let branch of group.branches">
+            <h4>{{ branch.city }}</h4>
+            <p>{{ branch.address }}</p>
+
+            <div class="branch-tags">
+              <span *ngFor="let tag of branch.tags">{{ tag }}</span>
+            </div>
+
+            <div class="branch-actions" *ngIf="branch.hasContact">
+              <a routerLink="/contact">تواصل مع الفرع</a>
+              <a routerLink="/contact">واتساب</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,113 @@
+
+<section class="page-hero" dir="rtl">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">OUR DOCTORS</span>
+    <h1>الأطباء</h1>
+    <p>فريق طبي متخصص.. لرعاية صحية تهتم بك</p>
+  </div>
+</section>
+
+<section class="doctors-section" dir="rtl">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">MEET OUR TEAM</span>
+      <h2>تعرف على فريق كيان الطبي</h2>
+      <p>تعرف على أطباء الكشوفات والجلسات والتغذية في عيادات كيان التخصصية.</p>
+    </div>
+
+    <div class="doctors-toolbar">
+      <div class="category-tabs">
+        @for (category of categories; track category.id) {
+          <button
+            type="button"
+            [class.active]="selectedCategory === category.id"
+            (click)="selectCategory(category.id)">
+            {{ category.name }}
+          </button>
+        }
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="ابحث باسم الطبيب أو التخصص أو الفرع..."
+          [(ngModel)]="searchText">
+      </div>
+    </div>
+
+    @for (group of visibleGroups; track group.id) {
+      <section class="doctor-group">
+        <div class="group-heading">
+          <div>
+            <span class="group-line"></span>
+            <span class="eyebrow">{{ group.title }}</span>
+            <h2>{{ group.title }}</h2>
+            <p>{{ group.description }}</p>
+          </div>
+          <span class="doctor-count">{{ group.doctors.length }} أطباء</span>
+        </div>
+
+        <div class="doctors-grid">
+          @for (doctor of group.doctors; track doctor.name) {
+            <article class="doctor-card">
+              <div class="doctor-card-top">
+                <div class="doctor-avatar">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <span class="doctor-category">{{ group.title }}</span>
+              </div>
+
+              <div class="doctor-info">
+                <h3>{{ doctor.name }}</h3>
+                <p class="doctor-specialty">{{ doctor.specialty }}</p>
+
+                @if (doctor.note) {
+                  <p class="doctor-note">{{ doctor.note }}</p>
+                }
+
+                @if (doctor.branches.length > 0) {
+                  <div class="doctor-branches">
+                    <span class="branch-label">الفروع المتاحة</span>
+                    <div class="branch-list">
+                      @for (branch of doctor.branches; track branch) {
+                        <span class="branch-chip">{{ branch }}</span>
+                      }
+                    </div>
+                  </div>
+                }
+
+                <a routerLink="/contact" class="doctor-contact">
+                  استفسر عن الطبيب
+                  <span>←</span>
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    @if (visibleGroups.length === 0) {
+      <div class="empty-state">
+        <span>⌕</span>
+        <h3>لا توجد نتائج</h3>
+        <p>لم نجد طبيبًا يطابق بحثك، جرب اسمًا أو تخصصًا أو فرعًا آخر.</p>
+        <button type="button" (click)="searchText = ''; selectCategory('all')">
+          عرض جميع الأطباء
+        </button>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="doctors-cta" dir="rtl">
+  <div class="wrap cta-row">
+    <div>
+      <span class="eyebrow">KAYAN MEDICAL HUB</span>
+      <h2>هل تحتاج إلى الاستفسار عن أحد أطبائنا؟</h2>
+      <p>تواصل مع فريق كيان لمعرفة التفاصيل ومواعيد العمل المتاحة.</p>
+    </div>
+    <a routerLink="/contact" class="gold-btn">تواصل معنا الآن</a>
+  </div>
+</section>
