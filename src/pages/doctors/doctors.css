@@ -276,42 +276,6 @@
   line-height: 1.8;
 }
 
-.doctor-note {
-  margin: 12px 0 0;
-  color: #718083;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.doctor-branches {
-  margin-top: 20px;
-  padding-top: 15px;
-  border-top: 1px solid #eee7d9;
-}
-
-.branch-label {
-  display: block;
-  margin-bottom: 10px;
-  color: #718083;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.branch-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.branch-chip {
-  padding: 6px 11px;
-  border-radius: 20px;
-  background: #f5f3ec;
-  color: var(--teal);
-  font-size: 11px;
-  font-weight: 800;
-}
-
 .doctor-contact {
   display: flex;
   align-items: center;

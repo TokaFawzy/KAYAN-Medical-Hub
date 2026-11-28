@@ -7,8 +7,6 @@ interface Doctor {
   name: string;
   specialty: string;
   category: string;
-  branches: string[];
-  note?: string;
 }
 
 @Component({
@@ -30,59 +28,64 @@ export class Doctors {
 
   doctors: Doctor[] = [
     {
-      name: 'د. حسام',
-      specialty: 'علاج طبيعي للكشوفات فقط',
+      name: 'د. حسام حسن ابو عيطة',
+      specialty:'أخصائى أمراض العمود الفقرى وخشونة الركبة وأمراض الكتف',
       category: 'examinations',
-      branches: [],
-      note: 'للكشوفات فقط ولا يقدم جلسات'
     },
     {
       name: 'د. عمرو عزام',
-      specialty: 'مخ وأعصاب وعمود فقري',
+      specialty: ' أستشارى المخ والأعصاب والعمود فقري',
       category: 'examinations',
-      branches: []
     },
     {
-      name: 'د. محمد صدقة',
+      name: 'د. محمد عبدالفتاح صدقة',
       specialty: 'استشاري عظام',
       category: 'examinations',
-      branches: []
     },
     {
       name: 'د. آية',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
-      branches: ['كفر الزيات', 'المهندسين']
     },
     {
       name: 'د. أسماء',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
-      branches: ['طنطا']
     },
     {
       name: 'د. كريم',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
-      branches: ['طنطا', 'كفر الزيات']
     },
     {
-      name: 'د. وديع',
+      name: 'د. أحمد ذكى',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
-      branches: ['كفر الزيات', 'المهندسين']
+    },
+    {
+      name: 'د. إسراء ',
+      specialty: 'أخصائي جلسات',
+      category: 'sessions',
     },
     {
       name: 'د. دنيا',
       specialty: 'التغذية العلاجية',
       category: 'nutrition',
-      branches: []
     },
     {
       name: 'د. سهيلة',
       specialty: 'التغذية العلاجية',
       category: 'nutrition',
-      branches: []
+    },
+    {
+      name: 'د. رنا',
+      specialty: 'التغذية العلاجية',
+      category: 'nutrition',
+    },
+    {
+      name: 'د. حبيبة',
+      specialty: 'التغذية العلاجية',
+      category: 'nutrition',
     }
   ];
 
@@ -97,7 +100,6 @@ export class Doctors {
       const searchableText = [
         doctor.name,
         doctor.specialty,
-        ...doctor.branches
       ].join(' ').toLowerCase();
 
       return matchesCategory && searchableText.includes(search);

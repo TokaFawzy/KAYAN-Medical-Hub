@@ -193,6 +193,7 @@
   font-weight: 800;
   cursor: pointer;
   transition: 0.3s ease;
+  text-align: right !important;
 }
 
 .service-details-btn:hover {
@@ -343,5 +344,45 @@
 
   .service-modal h2 {
     font-size: 19px;
+  }
+}
+@media (max-width:991px) {
+  .specialties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+@media (max-width:557px) {
+    .specialties-section {
+    padding: 35px 0 45px;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .section-heading p {
+    font-size: 12px;
+  }
+
+  .specialties-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .specialty-content {
+    padding: 16px;
+  }
+
+  .specialty-content h3 {
+    font-size: 16px;
+  }
+
+  .specialty-content p {
+    font-size: 13px;
   }
 }

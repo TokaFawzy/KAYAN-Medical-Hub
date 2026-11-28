@@ -269,15 +269,11 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(201, 164, 92, 0.75);
-  color: var(--teal);
+  background: var(--gold);
+  color: var(--dark);
   font-size: 16px;
   text-decoration: none;
   transition: 0.2s;
-}
-.social-links a:first-child {
-  background: var(--gold);
-  color: var(--dark);
 }
 .social-links a:hover {
   transform: translateY(-3px);

@@ -62,21 +62,6 @@
                 <h3>{{ doctor.name }}</h3>
                 <p class="doctor-specialty">{{ doctor.specialty }}</p>
 
-                @if (doctor.note) {
-                  <p class="doctor-note">{{ doctor.note }}</p>
-                }
-
-                @if (doctor.branches.length > 0) {
-                  <div class="doctor-branches">
-                    <span class="branch-label">الفروع المتاحة</span>
-                    <div class="branch-list">
-                      @for (branch of doctor.branches; track branch) {
-                        <span class="branch-chip">{{ branch }}</span>
-                      }
-                    </div>
-                  </div>
-                }
-
                 <a routerLink="/contact" class="doctor-contact">
                   استفسر عن الطبيب
                   <span>←</span>

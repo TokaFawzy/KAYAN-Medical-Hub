@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './contact.css'
 })
 export class Contact {
-  branches = ['طنطا', 'كفر الزيات','المهندسين','كوم حمادة','الزقازيق'];
+  branches = ['المهندسين','طنطا', 'كفر الزيات'];
 
   services = [
     'علاج طبيعى وتأهيل',
