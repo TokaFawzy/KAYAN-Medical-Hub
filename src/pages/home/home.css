@@ -347,7 +347,6 @@
   background: linear-gradient(110deg, #003b43, #00505a);
   color: #fff;
   padding: 75px 0;
-  border-radius: 55px 0 55px 0;
 }
 
 .about-layout {
@@ -428,7 +427,6 @@
   height: 300px;
   overflow: hidden;
   border: 2px solid #d7ad4e;
-  border-radius: 45px 12px 45px 12px;
 }
 
 .about-image img {

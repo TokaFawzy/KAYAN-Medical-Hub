@@ -29,9 +29,9 @@
             </div>
 
             <div class="branch-actions" *ngIf="branch.hasContact">
-              <a routerLink="/contact">تواصل مع الفرع</a>
-              <a routerLink="/contact">واتساب</a>
-              <a [href]=branch.location target="_blank">لوكيشن الفرع</a>
+              <a [href]="'tel:' + branch.Contact">تواصل مع الفرع</a>
+              <a [href]="'https://wa.me/2' + branch.Contact" target="_blank" rel="noopener">واتساب</a>
+              <a [href]="branch.location" target="_blank" rel="noopener">لوكيشن الفرع</a>
             </div>
           </article>
         </div>

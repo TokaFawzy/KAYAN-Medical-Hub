@@ -7,6 +7,7 @@ interface Doctor {
   name: string;
   specialty: string;
   category: string;
+  img:string;
 }
 
 @Component({
@@ -31,61 +32,79 @@ export class Doctors {
       name: 'د. حسام حسن ابو عيطة',
       specialty:'أخصائى أمراض العمود الفقرى وخشونة الركبة وأمراض الكتف',
       category: 'examinations',
+      img:'Hosam.jpg'
     },
     {
       name: 'د. عمرو عزام',
       specialty: ' أستشارى المخ والأعصاب والعمود فقري',
       category: 'examinations',
+      img:'Amr.jpeg'
     },
     {
       name: 'د. محمد عبدالفتاح صدقة',
-      specialty: 'استشاري عظام',
+      specialty: 'استشاري عظام ومناظير الركبة والكتف والحوض',
       category: 'examinations',
+      img:'Mohammed.jpeg'
+
     },
     {
-      name: 'د. آية',
+      name: 'د. آية طه',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
+      img:'Aya.jpg',
     },
     {
-      name: 'د. أسماء',
+      name: 'د. أسماء فؤاد ابو الوفا',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
+      img:'Asmaa.jpg'
     },
     {
-      name: 'د. كريم',
+      name: 'د. كريم الدقرانى',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
+      img:'Karim.jpeg'
     },
     {
       name: 'د. أحمد ذكى',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
+      img:'Ahmed.jpeg'
+
     },
     {
-      name: 'د. إسراء ',
+      name: 'د. إسراء ماضى',
       specialty: 'أخصائي جلسات',
       category: 'sessions',
+      img:'Esraa.jpeg'
+
     },
     {
-      name: 'د. دنيا',
+      name: ' د. دنياأبو السعود',
       specialty: 'التغذية العلاجية',
       category: 'nutrition',
+      img:'Donia.jpeg'
+
     },
     {
-      name: 'د. سهيلة',
+      name: 'د. سهيلة عبدالعزيز',
       specialty: 'التغذية العلاجية',
       category: 'nutrition',
+      img:'Sohila.jpeg'
+
     },
     {
-      name: 'د. رنا',
+      name: 'د. حبيبة محمد سمير',
       specialty: 'التغذية العلاجية',
       category: 'nutrition',
+      img:'Habiba.jpeg'
+
     },
     {
-      name: 'د. حبيبة',
+      name: 'د. رنا الشوره',
       specialty: 'التغذية العلاجية',
       category: 'nutrition',
+      img:'Rana.PNG'
     }
   ];
 
