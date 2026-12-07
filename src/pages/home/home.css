@@ -557,7 +557,7 @@
   }
 
   .features-bar {
-    margin-top: -25px;
+    margin-top: 30px;
     min-height: 120px;
     border-radius: 14px;
     grid-template-columns: repeat(2, 1fr);
