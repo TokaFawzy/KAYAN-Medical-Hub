@@ -185,14 +185,11 @@
 }
 
 .features-section {
-  background: var(--kayan-cream);
-  position: relative;
-  z-index: 4;
   padding: 0 0 35px;
 }
 
 .features-bar {
-    margin: -30px 4% 0;
+    margin: -50px 4% 0;
     position: relative;
     z-index: 3;
     background: #003e4aeb;
@@ -617,7 +614,6 @@
   }
 
   .about-section {
-    border-radius: 30px 0 30px 0;
     padding: 40px 0;
   }
 
